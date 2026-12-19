@@ -1400,6 +1400,125 @@ header.site-header ::selection,
 
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
+
+/* Navegación móvil: cabecera compacta y panel vertical */
+.mobile-menu-toggle { display: none; }
+@media (max-width: 760px) {
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    background: rgba(24, 63, 70, .98);
+    box-shadow: 0 6px 20px rgba(18, 45, 45, .14);
+    backdrop-filter: blur(12px);
+  }
+  .site-header.is-scrolled { background: rgba(24, 63, 70, .98); }
+  .nav-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 10px 16px 12px;
+  }
+  .brand { min-width: 0; }
+  .brand-name {
+    font-size: clamp(.98rem, 4.2vw, 1.15rem);
+    line-height: 1.2;
+  }
+  .brand-sub { font-size: .76rem; }
+  .mobile-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 42px;
+    padding: 8px 11px;
+    border: 1px solid rgba(255,255,255,.34);
+    border-radius: 10px;
+    color: #fff;
+    background: rgba(255,255,255,.08);
+    font: inherit;
+    font-size: .84rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .menu-icon,
+  .menu-icon::before,
+  .menu-icon::after {
+    display: block;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    content: "";
+  }
+  .menu-icon { position: relative; }
+  .menu-icon::before { position: absolute; top: -6px; left: 0; }
+  .menu-icon::after { position: absolute; top: 6px; left: 0; }
+  .mobile-menu-toggle[aria-expanded="true"] .menu-icon { background: transparent; }
+  .mobile-menu-toggle[aria-expanded="true"] .menu-icon::before { top: 0; transform: rotate(45deg); }
+  .mobile-menu-toggle[aria-expanded="true"] .menu-icon::after { top: 0; transform: rotate(-45deg); }
+  header.site-header .btn {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: start;
+    padding: 8px 14px;
+    font-size: .82rem;
+    line-height: 1.25;
+  }
+  .nav-links {
+    display: none;
+    grid-column: 1 / -1;
+    grid-row: 3;
+    order: initial;
+    width: 100%;
+    max-height: min(68vh, 560px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 8px 0 2px;
+    border-top: 1px solid rgba(255,255,255,.18);
+  }
+  .site-header.mobile-menu-open .nav-links { display: flex; }
+  .nav-item { width: 100%; flex: 0 0 auto; }
+  .nav-trigger {
+    width: 100%;
+    justify-content: space-between;
+    padding: 12px 8px;
+    text-align: left;
+    white-space: normal;
+    font-size: .94rem;
+    border-radius: 8px;
+  }
+  .nav-trigger:hover,
+  .nav-trigger:focus-visible,
+  .nav-item.open > .nav-trigger { background: rgba(255,255,255,.09); }
+  .nav-dropdown,
+  .nav-item .nav-dropdown {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+    margin: 0 0 6px;
+    padding: 4px 6px 8px 12px;
+    background: rgba(10, 35, 39, .34);
+    border: 0;
+    border-left: 2px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    box-shadow: none;
+  }
+  .nav-dropdown a { padding: 10px 10px; font-size: .88rem; }
+  #inicio { padding-top: 145px; }
+}
+@media (max-width: 380px) {
+  .nav-wrap { padding-left: 13px; padding-right: 13px; }
+  .brand-name { font-size: .94rem; }
+  header.site-header .btn { font-size: .78rem; }
+}
+
 </style>
 <style id="imagenes">
 :root { --img-portada: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAwIDcwMCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPgo8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxRjU1NTkiLz48c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iIzJENkM2OCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRGN0Y2RiIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0icyIgY3g9Ii41IiBjeT0iLjUiIHI9Ii41Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGNkM3QTYiIHN0b3Atb3BhY2l0eT0iLjU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRjZDN0E2IiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjE2MDAiIGhlaWdodD0iNzAwIiBmaWxsPSJ1cmwoI2cpIi8+CjxjaXJjbGUgY3g9IjEyNTAiIGN5PSIxNzAiIHI9IjI2MCIgZmlsbD0idXJsKCNzKSIvPgo8Y2lyY2xlIGN4PSIxMjUwIiBjeT0iMTcwIiByPSI3MCIgZmlsbD0iI0Y2QzdBNiIgb3BhY2l0eT0iLjM1Ii8+CjxnIGZpbGw9IiMxODNGNDYiIG9wYWNpdHk9Ii41NSI+PGVsbGlwc2UgY3g9IjkwIiBjeT0iNTYwIiByeD0iNzAiIHJ5PSIyMTAiIHRyYW5zZm9ybT0icm90YXRlKC0xOCA5MCA1NjApIi8+PGVsbGlwc2UgY3g9IjIxMCIgY3k9IjYwMCIgcng9IjYwIiByeT0iMTkwIiB0cmFuc2Zvcm09InJvdGF0ZSgxNCAyMTAgNjAwKSIvPjxlbGxpcHNlIGN4PSIzMzAiIGN5PSI2NTAiIHJ4PSI1NSIgcnk9IjE1MCIgdHJhbnNmb3JtPSJyb3RhdGUoMzIgMzMwIDY1MCkiLz48ZWxsaXBzZSBjeD0iLTEwIiBjeT0iNjQwIiByeD0iNjAiIHJ5PSIxNzAiIHRyYW5zZm9ybT0icm90YXRlKC00MCAtMTAgNjQwKSIvPjwvZz4KPGcgZmlsbD0iIzE1MzYzQiIgb3BhY2l0eT0iLjUiPjxlbGxpcHNlIGN4PSIxNTAwIiBjeT0iNTYwIiByeD0iNzUiIHJ5PSIyMjAiIHRyYW5zZm9ybT0icm90YXRlKDIwIDE1MDAgNTYwKSIvPjxlbGxpcHNlIGN4PSIxMzkwIiBjeT0iNjIwIiByeD0iNjAiIHJ5PSIxOTAiIHRyYW5zZm9ybT0icm90YXRlKC0xMiAxMzkwIDYyMCkiLz48ZWxsaXBzZSBjeD0iMTYxMCIgY3k9IjY0MCIgcng9IjYwIiByeT0iMTcwIiB0cmFuc2Zvcm09InJvdGF0ZSg0MiAxNjEwIDY0MCkiLz48L2c+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Y2QzdBNiIgc3Ryb2tlLW9wYWNpdHk9Ii4xOCIgc3Ryb2tlLXdpZHRoPSIyIj48cGF0aCBkPSJNMCA0NzAgQzMwMCA0MDAgNTIwIDUyMCA4MjAgNDUwIFMxMzQwIDM4MCAxNjAwIDQ1MCIvPjxwYXRoIGQ9Ik0wIDUyMCBDMzAwIDQ1MCA1MjAgNTcwIDgyMCA1MDAgUzEzNDAgNDMwIDE2MDAgNTAwIi8+PC9nPgo8L3N2Zz4K"); }
@@ -1412,7 +1531,8 @@ header.site-header ::selection,
 <span class="brand-name">Brenda Mariana Carrillo</span>
 <span class="brand-sub">Psicóloga Clínica · Col. 17096</span>
 </a>
-<nav aria-label="Navegación principal" class="nav-links"><div class="nav-item"><button aria-controls="menu-especialidad" aria-expanded="false" class="nav-trigger" type="button">Áreas de enfoque en mi práctica</button><div class="nav-dropdown" hidden="" id="menu-especialidad"><a href="#especialidad">Ir a Áreas de enfoque en mi práctica</a><a href="#especialidad-duelos-y-perdidas-asociadas-o-no-a-la-muerte">Duelos y pérdidas (asociadas o no a la muerte)</a><a href="#especialidad-autocritica-culpa-y-exigencia-personal">Autocrítica, culpa y exigencia personal</a><a href="#especialidad-limites-vinculos-y-desgaste-relacional">Límites, vínculos y desgaste relacional</a><a href="#especialidad-identidad-valores-y-rumbo-de-vida">Identidad, valores y rumbo de vida</a><a href="#especialidad-transiciones-adultas-familia-y-carga-mental">Transiciones adultas, familia y carga mental</a><a href="#especialidad-te-viste-reflejado-en-alguno-de-estos-puntos">¿Te viste reflejado en alguno de estos puntos?</a></div></div><div class="nav-item"><button aria-controls="menu-sobre-mi" aria-expanded="false" class="nav-trigger" type="button">Sobre mí</button><div class="nav-dropdown" hidden="" id="menu-sobre-mi"><a href="#sobre-mi">Ir a sobre mí</a><a href="#sobre-mi-formacion-y-respaldo-profesional">Formación y respaldo profesional</a></div></div><div class="nav-item"><button aria-controls="menu-primera-sesion" aria-expanded="false" class="nav-trigger" type="button">Cómo trabajamos</button><div class="nav-dropdown" hidden="" id="menu-primera-sesion"><a href="#primera-sesion">Ir a cómo trabajamos</a><a href="#primera-sesion-cual-es-la-estructura-de-una-sesion-conmigo">¿Cuál es la estructura de una sesión conmigo?</a><a href="#primera-sesion-que-herramientas-uso-en-la-practica">¿Qué herramientas uso en la práctica?</a><a href="#primera-sesion-como-se-vive-el-proceso-y-que-cambios-son-posibl">¿Cómo se vive el proceso y qué cambios son posibles?</a><a href="#primera-sesion-preguntas-frecuentes">Preguntas frecuentes</a></div></div><div class="nav-item"><button aria-controls="menu-recursos" aria-expanded="false" class="nav-trigger" type="button">Recursos</button><div class="nav-dropdown" hidden="" id="menu-recursos"><a href="#recursos">Ir a recursos</a><a href="#recursos-el-cuerpo-antes-que-el-analisis">El cuerpo antes que el análisis</a><a href="#recursos-como-elegir-profesionales-de-salud">Cómo elegir profesionales de salud</a><a href="#recursos-lecturas-por-area-de-trabajo">Lecturas por área de trabajo</a><a href="#recursos-prepara-tu-espacio-tecnico-y-emocional-para-la-s">Prepara tu espacio técnico y emocional para la sesión en línea</a></div></div><div class="nav-item"><button aria-controls="menu-contacto" aria-expanded="false" class="nav-trigger" type="button">Contacto</button><div class="nav-dropdown" hidden="" id="menu-contacto"><a href="#contacto">Ir a contacto</a><a href="#contacto-canales-directos">Canales directos</a><a href="#contacto-preparar-mensaje-de-consulta">Preparar mensaje de consulta</a></div></div><div class="nav-item"><button aria-controls="menu-emergencias-crisis" aria-expanded="false" class="nav-trigger" type="button">Emergencias</button><div class="nav-dropdown" hidden="" id="menu-emergencias-crisis"><a href="#emergencias-crisis">Ir a emergencias</a><a href="#emergencias-orientacion-para-reconocer-cuando-necesitas-ayuda-y-donde-encontrarla">Orientación para reconocer cuándo necesitas ayuda y dónde encontrarla</a><a href="#emergencias-1-que-esta-ocurriendo-no-necesitas-tener-una-explicacion-para-pedir-ayuda">1. ¿Qué está ocurriendo? No necesitas tener una explicación para pedir ayuda</a><a href="#emergencias-2-no-manejes-esto-solo-que-puedes-hacer">2. No manejes esto solo. ¿Qué puedes hacer?</a><a href="#emergencias-3-cuando-acudir-a-emergencias-y-cuando-solicitar-una-cita">3. ¿Cuándo acudir a emergencias y cuándo solicitar una cita?</a><a href="#emergencias-4-como-pedir-ayuda-y-que-decir">4. ¿Cómo pedir ayuda y qué decir?</a><a href="#emergencias-5-si-tienes-miedo-de-que-te-juzguen-o-de-recibir-un-mal-trato">5. Si tienes miedo de que te juzguen o de recibir un mal trato</a><a href="#emergencias-6-como-buscar-informacion-confiable-en-internet">6. Cómo buscar información confiable en internet</a><a href="#emergencias-7-directorio-de-servicios-de-apoyo-y-atencion-en-guatemala">7. Directorio de servicios de apoyo y atención en Guatemala</a><a href="#emergencias-8-si-necesitas-ayuda-puedes-dar-el-primer-paso-ahora">8. Si necesitas ayuda, puedes dar el primer paso ahora</a></div></div></nav>
+<button aria-controls="mobile-primary-nav" aria-expanded="false" aria-label="Abrir menú de navegación" class="mobile-menu-toggle" type="button"><span class="menu-icon" aria-hidden="true"></span><span class="mobile-menu-label">Menú</span></button>
+<nav aria-label="Navegación principal" class="nav-links" id="mobile-primary-nav"><div class="nav-item"><button aria-controls="menu-especialidad" aria-expanded="false" class="nav-trigger" type="button">Áreas de enfoque en mi práctica</button><div class="nav-dropdown" hidden="" id="menu-especialidad"><a href="#especialidad">Ir a Áreas de enfoque en mi práctica</a><a href="#especialidad-duelos-y-perdidas-asociadas-o-no-a-la-muerte">Duelos y pérdidas (asociadas o no a la muerte)</a><a href="#especialidad-autocritica-culpa-y-exigencia-personal">Autocrítica, culpa y exigencia personal</a><a href="#especialidad-limites-vinculos-y-desgaste-relacional">Límites, vínculos y desgaste relacional</a><a href="#especialidad-identidad-valores-y-rumbo-de-vida">Identidad, valores y rumbo de vida</a><a href="#especialidad-transiciones-adultas-familia-y-carga-mental">Transiciones adultas, familia y carga mental</a><a href="#especialidad-te-viste-reflejado-en-alguno-de-estos-puntos">¿Te viste reflejado en alguno de estos puntos?</a></div></div><div class="nav-item"><button aria-controls="menu-sobre-mi" aria-expanded="false" class="nav-trigger" type="button">Sobre mí</button><div class="nav-dropdown" hidden="" id="menu-sobre-mi"><a href="#sobre-mi">Ir a sobre mí</a><a href="#sobre-mi-formacion-y-respaldo-profesional">Formación y respaldo profesional</a></div></div><div class="nav-item"><button aria-controls="menu-primera-sesion" aria-expanded="false" class="nav-trigger" type="button">Cómo trabajamos</button><div class="nav-dropdown" hidden="" id="menu-primera-sesion"><a href="#primera-sesion">Ir a cómo trabajamos</a><a href="#primera-sesion-cual-es-la-estructura-de-una-sesion-conmigo">¿Cuál es la estructura de una sesión conmigo?</a><a href="#primera-sesion-que-herramientas-uso-en-la-practica">¿Qué herramientas uso en la práctica?</a><a href="#primera-sesion-como-se-vive-el-proceso-y-que-cambios-son-posibl">¿Cómo se vive el proceso y qué cambios son posibles?</a><a href="#primera-sesion-preguntas-frecuentes">Preguntas frecuentes</a></div></div><div class="nav-item"><button aria-controls="menu-recursos" aria-expanded="false" class="nav-trigger" type="button">Recursos</button><div class="nav-dropdown" hidden="" id="menu-recursos"><a href="#recursos">Ir a recursos</a><a href="#recursos-el-cuerpo-antes-que-el-analisis">El cuerpo antes que el análisis</a><a href="#recursos-como-elegir-profesionales-de-salud">Cómo elegir profesionales de salud</a><a href="#recursos-lecturas-por-area-de-trabajo">Lecturas por área de trabajo</a><a href="#recursos-prepara-tu-espacio-tecnico-y-emocional-para-la-s">Prepara tu espacio técnico y emocional para la sesión en línea</a></div></div><div class="nav-item"><button aria-controls="menu-contacto" aria-expanded="false" class="nav-trigger" type="button">Contacto</button><div class="nav-dropdown" hidden="" id="menu-contacto"><a href="#contacto">Ir a contacto</a><a href="#contacto-canales-directos">Canales directos</a><a href="#contacto-preparar-mensaje-de-consulta">Preparar mensaje de consulta</a></div></div><div class="nav-item"><button aria-controls="menu-emergencias-crisis" aria-expanded="false" class="nav-trigger" type="button">Emergencias</button><div class="nav-dropdown" hidden="" id="menu-emergencias-crisis"><a href="#emergencias-crisis">Ir a emergencias</a><a href="#emergencias-orientacion-para-reconocer-cuando-necesitas-ayuda-y-donde-encontrarla">Orientación para reconocer cuándo necesitas ayuda y dónde encontrarla</a><a href="#emergencias-1-que-esta-ocurriendo-no-necesitas-tener-una-explicacion-para-pedir-ayuda">1. ¿Qué está ocurriendo? No necesitas tener una explicación para pedir ayuda</a><a href="#emergencias-2-no-manejes-esto-solo-que-puedes-hacer">2. No manejes esto solo. ¿Qué puedes hacer?</a><a href="#emergencias-3-cuando-acudir-a-emergencias-y-cuando-solicitar-una-cita">3. ¿Cuándo acudir a emergencias y cuándo solicitar una cita?</a><a href="#emergencias-4-como-pedir-ayuda-y-que-decir">4. ¿Cómo pedir ayuda y qué decir?</a><a href="#emergencias-5-si-tienes-miedo-de-que-te-juzguen-o-de-recibir-un-mal-trato">5. Si tienes miedo de que te juzguen o de recibir un mal trato</a><a href="#emergencias-6-como-buscar-informacion-confiable-en-internet">6. Cómo buscar información confiable en internet</a><a href="#emergencias-7-directorio-de-servicios-de-apoyo-y-atencion-en-guatemala">7. Directorio de servicios de apoyo y atención en Guatemala</a><a href="#emergencias-8-si-necesitas-ayuda-puedes-dar-el-primer-paso-ahora">8. Si necesitas ayuda, puedes dar el primer paso ahora</a></div></div></nav>
 <a class="btn btn-primary" href="https://wa.me/50240485218?text=Hola%20Brenda%2C%20te%20escribo%20para%20consultar%20sobre%20terapia%20en%20l%C3%ADnea." rel="noopener noreferrer" target="_blank">Conversemos por WhatsApp</a>
 </div>
 </header>
@@ -2071,47 +2191,60 @@ header.site-header ::selection,
     })();
   </script>
 <script>(function () {
+  const header = document.querySelector('.site-header');
+  const menuToggle = document.querySelector('.mobile-menu-toggle');
+  const nav = document.querySelector('#mobile-primary-nav');
   const items = Array.from(document.querySelectorAll('.nav-item'));
-  function closeAll(except) {
+
+  function closeSubmenus(except) {
     items.forEach(item => {
       if (item === except) return;
       item.classList.remove('open');
       const button = item.querySelector('.nav-trigger');
       const panel = item.querySelector('.nav-dropdown');
-      button.setAttribute('aria-expanded','false');
+      button.setAttribute('aria-expanded', 'false');
       panel.hidden = true;
       panel.style.removeProperty('--mobile-menu-top');
     });
   }
+
+  function setMobileMenu(open) {
+    header.classList.toggle('mobile-menu-open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+    if (!open) closeSubmenus();
+  }
+
+  menuToggle.addEventListener('click', () => {
+    setMobileMenu(menuToggle.getAttribute('aria-expanded') !== 'true');
+  });
+
   items.forEach(item => {
     const button = item.querySelector('.nav-trigger');
     const panel = item.querySelector('.nav-dropdown');
     button.addEventListener('click', () => {
       const willOpen = panel.hidden;
-      closeAll(item);
+      closeSubmenus(item);
       panel.hidden = !willOpen;
       item.classList.toggle('open', willOpen);
       button.setAttribute('aria-expanded', String(willOpen));
-      if (willOpen && window.matchMedia('(max-width: 560px)').matches) {
-        const triggerRect = button.getBoundingClientRect();
-        panel.style.setProperty('--mobile-menu-top', `${Math.min(triggerRect.bottom + 8, window.innerHeight - 160)}px`);
-      } else {
-        panel.style.removeProperty('--mobile-menu-top');
-      }
     });
     panel.addEventListener('click', event => {
-      if (event.target.closest('a')) closeAll();
+      if (event.target.closest('a')) setMobileMenu(false);
     });
   });
+
   document.addEventListener('click', event => {
-    if (!event.target.closest('.nav-item')) closeAll();
+    if (!header.contains(event.target)) setMobileMenu(false);
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
-      closeAll();
-      const active = document.activeElement;
-      if (active && active.classList.contains('nav-trigger')) active.blur();
+      setMobileMenu(false);
+      menuToggle.blur();
     }
+  });
+  window.addEventListener('resize', () => {
+    if (window.matchMedia('(min-width: 761px)').matches) setMobileMenu(false);
   });
 })();</script></body>
 </html>
